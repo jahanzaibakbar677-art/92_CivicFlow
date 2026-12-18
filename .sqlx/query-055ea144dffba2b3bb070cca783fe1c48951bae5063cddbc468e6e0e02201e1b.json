@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH managers AS (\n            SELECT id FROM users WHERE department_id = $1 AND role = 'department_manager' AND status = 'active'\n         ), fallback AS (\n            SELECT u.id FROM users u JOIN departments d ON d.municipality_id = u.municipality_id\n            WHERE d.id = $1 AND u.role = 'municipal_admin' AND u.status = 'active'\n              AND NOT EXISTS (SELECT 1 FROM managers)\n         )\n         INSERT INTO notifications (user_id, kind, title, body, request_id)\n         SELECT id, $2, $3, $4, $5 FROM (SELECT id FROM managers UNION SELECT id FROM fallback) t",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "055ea144dffba2b3bb070cca783fe1c48951bae5063cddbc468e6e0e02201e1b"
+}

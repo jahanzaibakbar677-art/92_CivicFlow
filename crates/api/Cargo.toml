@@ -1,0 +1,32 @@
+[package]
+name = "civicflow-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "civicflow-api"
+
+[dependencies]
+civicflow-core = { path = "../core" }
+anyhow.workspace = true
+argon2.workspace = true
+axum.workspace = true
+chrono.workspace = true
+dotenvy.workspace = true
+jsonwebtoken.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+utoipa-swagger-ui.workspace = true
+uuid.workspace = true
+validator.workspace = true
+
+[dev-dependencies]
+http-body-util.workspace = true

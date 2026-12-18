@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT u.id, u.password_hash, u.token_version,\n                  (u.status = 'active' AND COALESCE(m.active, TRUE)) AS \"active!\"\n           FROM users u LEFT JOIN municipalities m ON m.id = u.municipality_id\n           WHERE lower(u.email) = lower($1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "password_hash",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "token_version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "active!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "dc15ce614ff85505d0b6d3b8b0c92a19e377ff0574b4c15fa6c0bc5f9b20dec8"
+}
